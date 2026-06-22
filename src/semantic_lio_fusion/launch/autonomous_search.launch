@@ -1,0 +1,140 @@
+<launch>
+  <arg name="config" default="$(find semantic_lio_fusion)/config/autonomous_search.yaml"/>
+  <arg name="worktree_root" default="$(optenv WORKTREE_ROOT /root/sio-lio)"/>
+  <arg name="instruction" default=""/>
+  <arg name="goal" default="printer"/>
+  <arg name="wait_for_runtime_instruction" default="true"/>
+  <arg name="execute" default="true"/>
+  <arg name="wait_for_result" default="true"/>
+  <arg name="verify_after_object_navigation" default="true"/>
+  <arg name="rate_hz" default="0.2"/>
+  <arg name="move_base_timeout_sec" default="120.0"/>
+
+  <arg name="occupancy_topic" default="/semantic_lio_fusion/lio_occupancy_grid"/>
+  <arg name="odom_topic" default="/smart_car/odom"/>
+  <arg name="marker_topic" default="/semantic_lio_fusion/object_markers"/>
+  <arg name="semantic_json_topic" default="/semantic_lio_fusion/semantic_objects"/>
+  <arg name="rgb_topic" default="/smart_car/depth_camera/rgb/image_raw"/>
+  <arg name="decision_topic" default="/semantic_lio_fusion/search_decision"/>
+  <arg name="status_topic" default="/semantic_lio_fusion/search_status"/>
+  <arg name="search_markers_topic" default="/semantic_lio_fusion/search_markers"/>
+  <arg name="task_plan_topic" default="/semantic_lio_fusion/task_plan"/>
+  <arg name="qqbot_instruction_topic" default="/semantic_lio_fusion/qqbot_instruction"/>
+  <arg name="use_marker_semantics" default="false"/>
+  <arg name="reasoner_type" default=""/>
+  <arg name="verification_type" default="vlm"/>
+  <arg name="llm_env_file" default=""/>
+  <arg name="vlm_env_file" default=""/>
+  <arg name="llm_model" default=""/>
+  <arg name="vlm_model" default=""/>
+  <arg name="api_base" default=""/>
+  <arg name="task_max_navigation_failures" default="6"/>
+  <arg name="task_max_verification_failures" default="4"/>
+  <arg name="task_max_total_ticks" default="0"/>
+  <arg name="task_max_runtime_sec" default="0.0"/>
+  <arg name="use_btgen" default="true"/>
+  <arg name="btgen_import_path" default="$(arg worktree_root)/src/WMNavigation/ambiguous_bt_planner"/>
+  <arg name="btgen_generator" default="auto"/>
+  <arg name="btgen_max_tokens" default="1800"/>
+  <arg name="btgen_temperature" default="0.0"/>
+  <arg name="btgen_include_runtime_context" default="true"/>
+  <arg name="btgen_allow_local_fallback" default="true"/>
+  <arg name="virtual_skill_mode" default="virtual_success"/>
+  <arg name="btgen_allow_replan" default="true"/>
+  <arg name="btgen_max_replans" default="2"/>
+  <arg name="log_enabled" default="true"/>
+  <arg name="log_dir" default="$(arg worktree_root)/workspaces/gazebo_office_validation/autonomous_search_logs/latest"/>
+  <arg name="auto_patrol_enabled" default="true"/>
+  <arg name="auto_patrol_require_world_model_verified" default="true"/>
+  <arg name="auto_patrol_require_search_execution" default="true"/>
+  <arg name="auto_patrol_route" default="$(arg worktree_root)/workspaces/gazebo_office_validation/planning/office_patrol_route_move_base_executable.yaml"/>
+  <arg name="auto_patrol_mode" default="auto"/>
+  <arg name="auto_patrol_cmd_vel_topic" default="/smart_car/cmd_vel"/>
+  <arg name="auto_patrol_odom_topic" default=""/>
+  <arg name="auto_patrol_status_topic" default="/semantic_map/patrol_execution_status"/>
+  <arg name="auto_patrol_active_goal_topic" default="/semantic_map/active_patrol_goal"/>
+  <arg name="auto_patrol_goal_timeout" default="160.0"/>
+  <arg name="auto_patrol_goal_tolerance" default="0.55"/>
+  <arg name="auto_patrol_yaw_tolerance" default="0.25"/>
+  <arg name="auto_patrol_dwell_scale" default="1.0"/>
+  <arg name="auto_patrol_linear_speed" default="0.30"/>
+  <arg name="auto_patrol_angular_speed" default="0.80"/>
+  <arg name="auto_patrol_control_rate" default="20.0"/>
+  <arg name="auto_patrol_start_index" default="0"/>
+  <arg name="auto_patrol_max_goals" default="0"/>
+  <arg name="auto_patrol_avoid_duplicate_executor" default="true"/>
+  <arg name="auto_patrol_stop_on_new_task" default="true"/>
+  <arg name="auto_patrol_stop_on_shutdown" default="true"/>
+  <arg name="auto_patrol_log_dir" default="$(arg worktree_root)/workspaces/gazebo_office_validation/autonomous_search_logs/latest/auto_patrol"/>
+
+  <node pkg="semantic_lio_fusion"
+        type="autonomous_search_node.py"
+        name="semantic_lio_fusion_autonomous_search"
+        output="screen">
+    <param name="config" value="$(arg config)"/>
+    <param name="instruction" value="$(arg instruction)"/>
+    <param name="goal" value="$(arg goal)"/>
+    <param name="wait_for_runtime_instruction" value="$(arg wait_for_runtime_instruction)"/>
+    <param name="execute" value="$(arg execute)"/>
+    <param name="wait_for_result" value="$(arg wait_for_result)"/>
+    <param name="verify_after_object_navigation" value="$(arg verify_after_object_navigation)"/>
+    <param name="rate_hz" value="$(arg rate_hz)"/>
+    <param name="move_base_timeout_sec" value="$(arg move_base_timeout_sec)"/>
+    <param name="occupancy_topic" value="$(arg occupancy_topic)"/>
+    <param name="odom_topic" value="$(arg odom_topic)"/>
+    <param name="marker_topic" value="$(arg marker_topic)"/>
+    <param name="semantic_json_topic" value="$(arg semantic_json_topic)"/>
+    <param name="rgb_topic" value="$(arg rgb_topic)"/>
+    <param name="decision_topic" value="$(arg decision_topic)"/>
+    <param name="status_topic" value="$(arg status_topic)"/>
+    <param name="search_markers_topic" value="$(arg search_markers_topic)"/>
+    <param name="task_plan_topic" value="$(arg task_plan_topic)"/>
+    <param name="qqbot_instruction_topic" value="$(arg qqbot_instruction_topic)"/>
+    <param name="use_marker_semantics" value="$(arg use_marker_semantics)"/>
+    <param name="reasoner_type" value="$(arg reasoner_type)"/>
+    <param name="verification_type" value="$(arg verification_type)"/>
+    <param name="llm_env_file" value="$(arg llm_env_file)"/>
+    <param name="vlm_env_file" value="$(arg vlm_env_file)"/>
+    <param name="llm_model" value="$(arg llm_model)"/>
+    <param name="vlm_model" value="$(arg vlm_model)"/>
+    <param name="api_base" value="$(arg api_base)"/>
+    <param name="task_max_navigation_failures" value="$(arg task_max_navigation_failures)"/>
+    <param name="task_max_verification_failures" value="$(arg task_max_verification_failures)"/>
+    <param name="task_max_total_ticks" value="$(arg task_max_total_ticks)"/>
+    <param name="task_max_runtime_sec" value="$(arg task_max_runtime_sec)"/>
+    <param name="use_btgen" value="$(arg use_btgen)"/>
+    <param name="btgen_import_path" value="$(arg btgen_import_path)"/>
+    <param name="btgen_generator" value="$(arg btgen_generator)"/>
+    <param name="btgen_max_tokens" value="$(arg btgen_max_tokens)"/>
+    <param name="btgen_temperature" value="$(arg btgen_temperature)"/>
+    <param name="btgen_include_runtime_context" value="$(arg btgen_include_runtime_context)"/>
+    <param name="btgen_allow_local_fallback" value="$(arg btgen_allow_local_fallback)"/>
+    <param name="virtual_skill_mode" value="$(arg virtual_skill_mode)"/>
+    <param name="btgen_allow_replan" value="$(arg btgen_allow_replan)"/>
+    <param name="btgen_max_replans" value="$(arg btgen_max_replans)"/>
+    <param name="log_enabled" value="$(arg log_enabled)"/>
+    <param name="log_dir" value="$(arg log_dir)"/>
+    <param name="auto_patrol_enabled" value="$(arg auto_patrol_enabled)"/>
+    <param name="auto_patrol_require_world_model_verified" value="$(arg auto_patrol_require_world_model_verified)"/>
+    <param name="auto_patrol_require_search_execution" value="$(arg auto_patrol_require_search_execution)"/>
+    <param name="auto_patrol_route" value="$(arg auto_patrol_route)"/>
+    <param name="auto_patrol_mode" value="$(arg auto_patrol_mode)"/>
+    <param name="auto_patrol_cmd_vel_topic" value="$(arg auto_patrol_cmd_vel_topic)"/>
+    <param name="auto_patrol_odom_topic" value="$(eval arg('auto_patrol_odom_topic') if arg('auto_patrol_odom_topic') else arg('odom_topic'))"/>
+    <param name="auto_patrol_status_topic" value="$(arg auto_patrol_status_topic)"/>
+    <param name="auto_patrol_active_goal_topic" value="$(arg auto_patrol_active_goal_topic)"/>
+    <param name="auto_patrol_goal_timeout" value="$(arg auto_patrol_goal_timeout)"/>
+    <param name="auto_patrol_goal_tolerance" value="$(arg auto_patrol_goal_tolerance)"/>
+    <param name="auto_patrol_yaw_tolerance" value="$(arg auto_patrol_yaw_tolerance)"/>
+    <param name="auto_patrol_dwell_scale" value="$(arg auto_patrol_dwell_scale)"/>
+    <param name="auto_patrol_linear_speed" value="$(arg auto_patrol_linear_speed)"/>
+    <param name="auto_patrol_angular_speed" value="$(arg auto_patrol_angular_speed)"/>
+    <param name="auto_patrol_control_rate" value="$(arg auto_patrol_control_rate)"/>
+    <param name="auto_patrol_start_index" value="$(arg auto_patrol_start_index)"/>
+    <param name="auto_patrol_max_goals" value="$(arg auto_patrol_max_goals)"/>
+    <param name="auto_patrol_avoid_duplicate_executor" value="$(arg auto_patrol_avoid_duplicate_executor)"/>
+    <param name="auto_patrol_stop_on_new_task" value="$(arg auto_patrol_stop_on_new_task)"/>
+    <param name="auto_patrol_stop_on_shutdown" value="$(arg auto_patrol_stop_on_shutdown)"/>
+    <param name="auto_patrol_log_dir" value="$(arg auto_patrol_log_dir)"/>
+  </node>
+</launch>

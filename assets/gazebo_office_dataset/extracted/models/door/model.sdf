@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="door">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://door/meshes/door.obj</uri><scale>0.01 0.01 0.01</scale></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><box><size>1.5 0.05 3.0</size></box></geometry>
+        <pose>0.75 0 1.5 0 0 0</pose>
+      </collision>
+    </link>
+  </model>
+</sdf>

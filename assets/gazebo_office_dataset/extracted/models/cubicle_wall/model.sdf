@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="cubicle_wall">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://cubicle_wall/meshes/cubicle_wall.obj</uri><scale>0.01 0.01 0.01</scale></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><box><size>1.26 0.06 1.5</size></box></geometry>
+        <pose>0.27 0 0.75 0 0 0</pose>
+      </collision>
+    </link>
+  </model>
+</sdf>

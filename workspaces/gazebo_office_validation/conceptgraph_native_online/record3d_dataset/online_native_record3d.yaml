@@ -1,0 +1,9 @@
+dataset_name: record3d
+camera_params:
+  image_height: 480
+  image_width: 640
+  fx: 554.3827128226441
+  fy: 554.3827128226441
+  cx: 319.5
+  cy: 239.5
+  png_depth_scale: 1000.0

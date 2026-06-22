@@ -1,0 +1,44 @@
+<launch>
+  <arg name="scan_topic" default="/smart_car/scan"/>
+  <arg name="cmd_vel_topic" default="/smart_car/cmd_vel"/>
+  <arg name="odom_topic" default="/smart_car/odom"/>
+  <arg name="robot_base_frame" default="smart_car/base_link"/>
+  <arg name="global_frame" default="world"/>
+  <arg name="start_move_base" default="true"/>
+  <arg name="global_map_topic" default="/semantic_lio_fusion/lio_occupancy_grid"/>
+  <arg name="global_costmap_config" default="$(find semantic_lio_fusion)/config/pointcloud_bev_move_base/unknown_global_costmap.yaml"/>
+  <arg name="local_costmap_config" default="$(find semantic_lio_fusion)/config/pointcloud_bev_move_base/local_costmap.yaml"/>
+
+  <group if="$(arg start_move_base)">
+    <node pkg="move_base"
+          type="move_base"
+          name="move_base"
+          output="screen"
+          clear_params="true">
+      <remap from="cmd_vel" to="$(arg cmd_vel_topic)"/>
+      <rosparam file="$(find semantic_lio_fusion)/config/pointcloud_bev_move_base/costmap_common.yaml"
+                command="load"
+                ns="global_costmap"/>
+      <rosparam file="$(find semantic_lio_fusion)/config/pointcloud_bev_move_base/costmap_common.yaml"
+                command="load"
+                ns="local_costmap"/>
+      <rosparam file="$(arg global_costmap_config)"
+                command="load"/>
+      <rosparam file="$(arg local_costmap_config)"
+                command="load"/>
+      <rosparam file="$(find semantic_lio_fusion)/config/pointcloud_bev_move_base/move_base.yaml"
+                command="load"/>
+      <rosparam file="$(find semantic_lio_fusion)/config/pointcloud_bev_move_base/teb_local_planner.yaml"
+                command="load"/>
+      <param name="global_costmap/global_frame" value="$(arg global_frame)"/>
+      <param name="local_costmap/global_frame" value="$(arg global_frame)"/>
+      <param name="global_costmap/robot_base_frame" value="$(arg robot_base_frame)"/>
+      <param name="local_costmap/robot_base_frame" value="$(arg robot_base_frame)"/>
+      <param name="TebLocalPlannerROS/odom_topic" value="$(arg odom_topic)"/>
+      <param name="TebLocalPlannerROS/map_frame" value="$(arg global_frame)"/>
+      <param name="global_costmap/static_layer/map_topic" value="$(arg global_map_topic)"/>
+      <param name="global_costmap/obstacle_layer/lidar_scan/topic" value="$(arg scan_topic)"/>
+      <param name="local_costmap/obstacle_layer/lidar_scan/topic" value="$(arg scan_topic)"/>
+    </node>
+  </group>
+</launch>

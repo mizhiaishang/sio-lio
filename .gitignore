@@ -1,0 +1,53 @@
+# Runtime state
+/runtime/
+remote-desktop/logs/
+workspaces/**/runtime_logs/
+workspaces/**/autonomous_search_logs/
+workspaces/**/online_semantic_observer_logs/
+workspaces/**/conceptgraph_native_online/keyframes/
+workspaces/**/conceptgraph_native_online/runs/
+workspaces/**/conceptgraph_native_online/record3d_dataset/online_native/depth/
+workspaces/**/conceptgraph_native_online/record3d_dataset/online_native/rgb/
+workspaces/**/conceptgraph_native_online/record3d_dataset/online_native/poses/
+workspaces/**/conceptgraph_native_online/record3d_dataset/online_native/gsa_detections_ram/
+workspaces/**/semantic_lio_store/scene_graph/versions/
+workspaces/**/semantic_lio_store/scene_graph/active_version.txt
+workspaces/**/semantic_lio_store/online_semantic_objects/
+workspaces/**/semantic_lio_store/conceptgraph_native_import/
+
+# Local/private configuration
+.env
+*.private.bash
+configs/vnc/passwd
+configs/vnc/vnc-password.txt
+openclaw/.openclaw/
+
+# Dependency and model payloads. See GITHUB_SETUP.md.
+deps/*
+!deps/README.md
+openclaw/node_modules/
+
+# Build/cache artifacts
+build/
+devel/
+install/
+log/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Large binary/model formats
+*.pth
+*.pt
+*.bin
+*.onnx
+*.safetensors
+*.ckpt
+*.pkl
+*.pkl.gz
+*.whl
+*.conda
+*.tar.bz2
+*.zip

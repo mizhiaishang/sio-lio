@@ -1,0 +1,21 @@
+{
+  "private": true,
+  "name": "openclaw-local-deploy",
+  "version": "0.0.0",
+  "description": "Workspace-local OpenClaw deployment.",
+  "scripts": {
+    "openclaw": "OPENCLAW_HOME=$PWD OPENCLAW_STATE_DIR=$PWD/.openclaw OPENCLAW_CONFIG_PATH=$PWD/.openclaw/openclaw.json openclaw",
+    "onboard": "npm run openclaw -- onboard",
+    "doctor": "npm run openclaw -- doctor",
+    "gateway": "npm run openclaw -- gateway run --port 18789 --verbose",
+    "gateway:start": "./bin/start-gateway",
+    "gateway:stop": "./bin/stop-gateway",
+    "status": "npm run openclaw -- status"
+  },
+  "dependencies": {
+    "openclaw": "2026.4.23"
+  },
+  "overrides": {
+    "gaxios": "7.1.4"
+  }
+}

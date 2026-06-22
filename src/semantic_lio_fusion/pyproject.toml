@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "semantic-lio-fusion"
+version = "0.1.0"
+description = "Lightweight semantic search, online mapping, ConceptGraph perception, and patrol runtime"
+requires-python = ">=3.8"
+dependencies = [
+  "numpy",
+  "PyYAML",
+  "imageio",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["semantic_lio_fusion*"]

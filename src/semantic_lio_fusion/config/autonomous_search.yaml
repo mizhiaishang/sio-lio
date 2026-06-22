@@ -1,0 +1,199 @@
+goal: printer
+rate_hz: 0.2
+execute: true
+wait_for_result: true
+verify_after_object_navigation: true
+use_marker_semantics: false
+move_base_timeout_sec: 120.0
+
+topics:
+  occupancy: /semantic_lio_fusion/lio_occupancy_grid
+  odom: /smart_car/odom
+  object_markers: /semantic_lio_fusion/object_markers
+  semantic_objects: /semantic_lio_fusion/semantic_objects
+  rgb: /smart_car/depth_camera/rgb/image_raw
+  detections: /semantic_lio_fusion/online_semantic_observer/detections
+  qqbot_instruction: /semantic_lio_fusion/qqbot_instruction
+  decision: /semantic_lio_fusion/search_decision
+  status: /semantic_lio_fusion/search_status
+  search_markers: /semantic_lio_fusion/search_markers
+
+target_detection_interrupt:
+  enabled: true
+  min_confidence: 0.50
+  max_age_sec: 5.0
+  latch_until_replan: true
+
+search:
+  frontier:
+    min_cluster_size: 3
+    information_radius_cells: 4
+    obstacle_radius_cells: 2
+    semantic_radius_m: 2.5
+    information_weight: 1.0
+    travel_weight: 1.0
+    attempt_weight: 8.0
+    revisit_weight: 20.0
+    failed_weight: 30.0
+    risk_weight: 3.0
+    semantic_weight: 2.0
+    memory_radius_m: 1.2
+    min_information_gain: 1
+  semantic:
+    standoff_m: 1.0
+    max_goal_search_cells: 16
+    min_goal_clearance_cells: 2
+  controller:
+    frontier_goal_search_cells: 12
+    frontier_min_clearance_cells: 2
+
+reasoner:
+  type: conceptgraph_native_vlm
+  max_objects: 5
+  max_frontiers: 8
+  max_tokens: 512
+  temperature: 0.0
+  max_image_side: 640
+  scenegraph_planner:
+    enabled: true
+    max_objects: 30
+    max_tokens: 512
+    temperature: 0.0
+    llm:
+      env_file: /path/to/sio-lio/deps/conceptgraph/env_vars.semantic_lio.bash
+      api_key_env: OPENAI_API_KEY
+      base_url_envs:
+        - OPENAI_API_BASE
+        - OPENAI_BASE_URL
+      model_env: OPENAI_CHAT_MODEL
+      base_url: https://cloud.infini-ai.com/maas/v1
+      model: glm-5.1
+      timeout_sec: 30.0
+  llm:
+    env_file: /path/to/sio-lio/deps/conceptgraph/env_vars.semantic_lio.bash
+    api_key_env: OPENAI_API_KEY
+    base_url_envs:
+      - OPENAI_API_BASE
+      - OPENAI_BASE_URL
+    model_env: OPENAI_CHAT_MODEL
+    base_url: https://cloud.infini-ai.com/maas/v1
+    model: glm-5.1
+    timeout_sec: 30.0
+  vlm:
+    env_file: /path/to/sio-lio/deps/conceptgraph/env_vars.semantic_lio.bash
+    api_key_env: OPENAI_API_KEY
+    base_url_envs:
+      - OPENAI_API_BASE
+      - OPENAI_BASE_URL
+    model_env: OPENAI_CHAT_MODEL
+    base_url: https://cloud.infini-ai.com/maas/v1
+    model: qwen3-vl-235b-a22b-instruct
+    timeout_sec: 30.0
+
+conceptgraph_reasoning:
+  enabled: true
+  cache_dir: /tmp/semantic_lio_conceptgraph_reasoning
+  encoder_script: /path/to/sio-lio/src/semantic_lio_fusion/tools/conceptgraph_encode_text.py
+  mamba_root_prefix: /path/to/sio-lio/deps/micromamba-root
+  env: conceptgraph
+  device: cuda
+  hf_endpoint: https://hf-mirror.com
+  checkpoint_path: /path/to/sio-lio/deps/conceptgraph_weights/open_clip_pytorch_model.bin
+  timeout_sec: 900.0
+  clip_service_url: http://127.0.0.1:8765
+  prefer_clip_service: true
+  class_weight: 0.0
+  clip_weight: 1.0
+  require_features: true
+  native_only: true
+  expected_feature_dim: 1024
+  allowed_feature_models:
+    - conceptgraph_native_openclip
+  frontier_radius_m: 3.5
+  frontier_distance_decay_m: 2.0
+
+verification:
+  type: vlm
+  default_found: false
+  min_confidence: 0.65
+  max_image_side: 640
+  llm_text:
+    env_file: /path/to/sio-lio/deps/conceptgraph/env_vars.semantic_lio.bash
+    api_key_env: OPENAI_API_KEY
+    base_url_envs:
+      - OPENAI_API_BASE
+      - OPENAI_BASE_URL
+    model_env: OPENAI_CHAT_MODEL
+    base_url: https://cloud.infini-ai.com/maas/v1
+    model: glm-5.1
+    timeout_sec: 30.0
+  vlm:
+    env_file: /path/to/sio-lio/deps/conceptgraph/env_vars.semantic_lio.bash
+    api_key_env: OPENAI_API_KEY
+    base_url_envs:
+      - OPENAI_API_BASE
+      - OPENAI_BASE_URL
+    model_env: OPENAI_CHAT_MODEL
+    base_url: https://cloud.infini-ai.com/maas/v1
+    model: qwen3-vl-235b-a22b-instruct
+    timeout_sec: 30.0
+
+task_execution:
+  max_navigation_failures: 6
+  max_verification_failures: 4
+  max_total_ticks: 0
+  max_runtime_sec: 0.0
+
+btgen_planner:
+  enabled: true
+  import_path: /path/to/sio-lio/src/WMNavigation/ambiguous_bt_planner
+  generator: auto
+  max_tokens: 1800
+  temperature: 0.0
+  include_runtime_context: true
+  allow_local_fallback: true
+  llm:
+    env_file: /path/to/sio-lio/deps/conceptgraph/env_vars.semantic_lio.bash
+    api_key_env: OPENAI_API_KEY
+    base_url_envs:
+      - OPENAI_API_BASE
+      - OPENAI_BASE_URL
+    model_env: OPENAI_CHAT_MODEL
+    base_url: https://cloud.infini-ai.com/maas/v1
+    model: glm-5.1
+    timeout_sec: 60.0
+
+primitive_executor:
+  virtual_skill_mode: virtual_success
+  navigation_timeout_sec: 120.0
+  max_frontiers: 8
+  allow_replan: true
+  max_replans: 2
+
+auto_patrol:
+  enabled: true
+  require_world_model_verified: true
+  require_search_execution: true
+  route: /path/to/sio-lio/workspaces/gazebo_office_validation/planning/office_patrol_route_move_base_executable.yaml
+  mode: auto
+  cmd_vel_topic: /smart_car/cmd_vel
+  odom_topic: /smart_car/odom
+  status_topic: /semantic_map/patrol_execution_status
+  active_goal_topic: /semantic_map/active_patrol_goal
+  goal_timeout: 160.0
+  goal_tolerance: 0.55
+  yaw_tolerance: 0.25
+  dwell_scale: 1.0
+  linear_speed: 0.30
+  angular_speed: 0.80
+  control_rate: 20.0
+  start_index: 0
+  max_goals: 0
+  avoid_duplicate_executor: true
+  stop_on_new_task: true
+  stop_on_shutdown: true
+  log_dir: /path/to/sio-lio/workspaces/gazebo_office_validation/autonomous_search_logs/latest/auto_patrol
+
+logging:
+  enabled: true
+  output_dir: /path/to/sio-lio/workspaces/gazebo_office_validation/autonomous_search_logs/latest

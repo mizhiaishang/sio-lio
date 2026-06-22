@@ -1,0 +1,315 @@
+<launch>
+  <arg name="gazebo_rgb_topic" default="/smart_car/depth_camera/rgb/image_raw"/>
+  <arg name="gazebo_depth_topic" default="/smart_car/depth_camera/depth/image_raw"/>
+  <arg name="gazebo_camera_info_topic" default="/smart_car/depth_camera/depth/camera_info"/>
+  <arg name="gazebo_truth_odom_topic" default="/smart_car/odom"/>
+  <arg name="cmd_vel_topic" default="/smart_car/cmd_vel"/>
+  <arg name="start_gazebo_truth_pose_bridge" default="false"/>
+  <arg name="start_lightweight_scan_mapper" default="true"/>
+  <arg name="lightweight_scan_topic" default="/smart_car/scan"/>
+
+  <arg name="map_frame" default="world"/>
+  <arg name="base_frame" default="smart_car/base_link"/>
+  <arg name="lidar_frame" default="smart_car/lidar_link"/>
+  <arg name="worktree_root" default="$(optenv WORKTREE_ROOT /root/sio-lio)"/>
+  <arg name="scene_graph_store_root" default="$(arg worktree_root)/workspaces/gazebo_office_validation/semantic_lio_store/scene_graph"/>
+  <arg name="map_resolution" default="0.10"/>
+  <arg name="origin_x" default="-30.0"/>
+  <arg name="origin_y" default="-2.0"/>
+  <arg name="width" default="560"/>
+  <arg name="height" default="280"/>
+  <arg name="initial_occupancy_map" default=""/>
+  <arg name="publish_rate_hz" default="2.0"/>
+  <arg name="semantic_reload_sec" default="1.0"/>
+  <arg name="occupied_max_range" default="18.0"/>
+  <arg name="drop_no_return_as_occupied" default="true"/>
+  <arg name="no_return_range_margin" default="0.75"/>
+  <arg name="raytrace_free_space" default="true"/>
+  <arg name="raytrace_max_range" default="12.0"/>
+
+  <arg name="start_pointcloud_bev_navigation" default="true"/>
+  <arg name="pointcloud_bev_global_map_topic" default="/semantic_lio_fusion/lio_occupancy_grid"/>
+  <arg name="pointcloud_bev_global_costmap_config" default="$(find semantic_lio_fusion)/config/pointcloud_bev_move_base/unknown_global_costmap.yaml"/>
+  <arg name="pointcloud_bev_local_costmap_config" default="$(find semantic_lio_fusion)/config/pointcloud_bev_move_base/local_costmap.yaml"/>
+
+  <arg name="start_autonomous_search" default="true"/>
+  <arg name="autonomous_search_instruction" default=""/>
+  <arg name="autonomous_search_goal" default="printer"/>
+  <arg name="autonomous_search_wait_for_runtime_instruction" default="true"/>
+  <arg name="autonomous_search_execute" default="true"/>
+  <arg name="autonomous_search_verify" default="true"/>
+  <arg name="autonomous_search_move_base_timeout_sec" default="120.0"/>
+  <arg name="autonomous_search_markers_topic" default="/semantic_lio_fusion/search_markers"/>
+  <arg name="autonomous_search_qqbot_instruction_topic" default="/semantic_lio_fusion/qqbot_instruction"/>
+  <arg name="start_openclaw_qqbot_instruction_bridge" default="true"/>
+  <arg name="openclaw_qqbot_sessions_dir" default="$(arg worktree_root)/openclaw/.openclaw/agents/main/sessions"/>
+  <arg name="openclaw_qqbot_bridge_state_path" default="/tmp/openclaw_qqbot_instruction_bridge_seen.json"/>
+  <arg name="openclaw_qqbot_bridge_require_prefix" default="false"/>
+  <arg name="autonomous_search_reasoner_type" default="conceptgraph_native_vlm"/>
+  <arg name="autonomous_search_verification_type" default="vlm"/>
+  <arg name="autonomous_search_llm_env_file" default=""/>
+  <arg name="autonomous_search_vlm_env_file" default=""/>
+  <arg name="autonomous_search_llm_model" default=""/>
+  <arg name="autonomous_search_vlm_model" default=""/>
+  <arg name="autonomous_search_api_base" default=""/>
+  <arg name="autonomous_search_task_max_navigation_failures" default="6"/>
+  <arg name="autonomous_search_task_max_verification_failures" default="4"/>
+  <arg name="autonomous_search_task_max_total_ticks" default="0"/>
+  <arg name="autonomous_search_task_max_runtime_sec" default="0.0"/>
+  <arg name="autonomous_search_log_enabled" default="true"/>
+  <arg name="autonomous_search_log_dir" default="$(arg worktree_root)/workspaces/gazebo_office_validation/autonomous_search_logs/latest"/>
+  <arg name="autonomous_search_auto_patrol_enabled" default="true"/>
+  <arg name="autonomous_search_auto_patrol_require_world_model_verified" default="true"/>
+  <arg name="autonomous_search_auto_patrol_require_search_execution" default="true"/>
+  <arg name="autonomous_search_auto_patrol_route" default="$(arg worktree_root)/workspaces/gazebo_office_validation/planning/office_patrol_route_move_base_executable.yaml"/>
+  <arg name="autonomous_search_auto_patrol_mode" default="auto"/>
+  <arg name="autonomous_search_auto_patrol_status_topic" default="/semantic_map/patrol_execution_status"/>
+  <arg name="autonomous_search_auto_patrol_active_goal_topic" default="/semantic_map/active_patrol_goal"/>
+  <arg name="autonomous_search_auto_patrol_goal_timeout" default="160.0"/>
+  <arg name="autonomous_search_auto_patrol_goal_tolerance" default="0.55"/>
+  <arg name="autonomous_search_auto_patrol_yaw_tolerance" default="0.25"/>
+  <arg name="autonomous_search_auto_patrol_dwell_scale" default="1.0"/>
+  <arg name="autonomous_search_auto_patrol_linear_speed" default="0.30"/>
+  <arg name="autonomous_search_auto_patrol_angular_speed" default="0.80"/>
+  <arg name="autonomous_search_auto_patrol_control_rate" default="20.0"/>
+  <arg name="autonomous_search_auto_patrol_start_index" default="0"/>
+  <arg name="autonomous_search_auto_patrol_max_goals" default="0"/>
+  <arg name="autonomous_search_auto_patrol_avoid_duplicate_executor" default="true"/>
+  <arg name="autonomous_search_auto_patrol_stop_on_new_task" default="true"/>
+  <arg name="autonomous_search_auto_patrol_stop_on_shutdown" default="true"/>
+  <arg name="autonomous_search_auto_patrol_log_dir" default="$(arg worktree_root)/workspaces/gazebo_office_validation/autonomous_search_logs/latest/auto_patrol"/>
+
+  <arg name="start_online_semantic_observer" default="true"/>
+  <arg name="online_semantic_observer_interval_sec" default="8.0"/>
+  <arg name="online_semantic_observer_segmentation_interval_sec" default="12.0"/>
+  <arg name="online_semantic_observer_force_segmentation_every_frame" default="false"/>
+  <arg name="online_semantic_observer_segmentation_first_frame" default="false"/>
+  <arg name="online_semantic_observer_min_confidence" default="0.45"/>
+  <arg name="online_semantic_observer_bbox_min_confidence" default="0.50"/>
+  <arg name="online_semantic_observer_depth_max_m" default="30.0"/>
+  <arg name="online_semantic_observer_max_object_points" default="2500"/>
+  <arg name="online_semantic_observer_classes" default="chair,table,desk,cabinet,refrigerator,microwave,coffee_maker,whiteboard,monitor,plant,sink,printer,trash_can,sofa"/>
+  <arg name="online_semantic_observer_env_file" default="$(arg worktree_root)/deps/conceptgraph/env_vars.semantic_lio.bash"/>
+  <arg name="online_semantic_observer_log_dir" default="$(arg worktree_root)/workspaces/gazebo_office_validation/online_semantic_observer_logs/latest"/>
+  <arg name="online_semantic_observer_grounded_sam_box_threshold" default="0.50"/>
+  <arg name="online_semantic_observer_grounded_sam_text_threshold" default="0.25"/>
+  <arg name="online_semantic_observer_grounded_sam_nms_threshold" default="0.50"/>
+  <arg name="online_semantic_observer_grounded_sam_enable_sam" default="true"/>
+  <arg name="online_semantic_observer_grounded_sam_service_url" default="http://127.0.0.1:8765"/>
+  <arg name="online_semantic_observer_grounded_sam_service_timeout_sec" default="120.0"/>
+  <arg name="online_semantic_observer_grounded_sam_service_image_dir" default="/tmp/semantic_lio_grounded_sam_requests"/>
+  <arg name="online_semantic_observer_grounded_sam_service_mask_dir" default="/tmp/semantic_lio_grounded_sam_masks"/>
+  <arg name="online_semantic_observer_conceptgraph_native_workspace_root" default="$(arg worktree_root)/workspaces/gazebo_office_validation/conceptgraph_native_online"/>
+  <arg name="online_semantic_observer_conceptgraph_native_scene_id" default="online_native"/>
+  <arg name="online_semantic_observer_conceptgraph_native_live_detection" default="true"/>
+  <arg name="online_semantic_observer_conceptgraph_native_min_keyframes" default="6"/>
+  <arg name="online_semantic_observer_conceptgraph_native_run_every_keyframes" default="4"/>
+  <arg name="online_semantic_observer_conceptgraph_native_max_keyframes" default="80"/>
+  <arg name="online_semantic_observer_conceptgraph_native_root" default="$(arg worktree_root)/deps/conceptgraph"/>
+  <arg name="online_semantic_observer_conceptgraph_native_env" default="conceptgraph"/>
+  <arg name="online_semantic_observer_conceptgraph_native_mamba_root_prefix" default="$(arg worktree_root)/deps/micromamba-root"/>
+  <arg name="online_semantic_observer_conceptgraph_native_class_set" default="ram"/>
+  <arg name="online_semantic_observer_conceptgraph_native_save_suffix" default="semantic_lio_native"/>
+  <arg name="online_semantic_observer_conceptgraph_native_stride" default="1"/>
+  <arg name="online_semantic_observer_conceptgraph_native_mask_conf_threshold" default="0.20"/>
+  <arg name="online_semantic_observer_conceptgraph_native_timeout_sec" default="1200.0"/>
+  <arg name="online_semantic_observer_conceptgraph_native_precompute_detections_with_service" default="true"/>
+  <arg name="online_semantic_observer_conceptgraph_native_detection_service_url" default="http://127.0.0.1:8765"/>
+  <arg name="online_semantic_observer_conceptgraph_native_detection_service_timeout_sec" default="120.0"/>
+  <arg name="online_semantic_observer_conceptgraph_native_detection_service_box_threshold" default="0.50"/>
+  <arg name="online_semantic_observer_conceptgraph_native_detection_service_text_threshold" default="0.25"/>
+  <arg name="online_semantic_observer_conceptgraph_native_detection_service_nms_threshold" default="0.50"/>
+  <arg name="online_semantic_observer_conceptgraph_native_detection_service_min_confidence" default="0.50"/>
+  <arg name="online_semantic_observer_conceptgraph_native_build_scenegraph" default="true"/>
+  <arg name="online_semantic_observer_conceptgraph_native_scenegraph_timeout_sec" default="1800.0"/>
+  <arg name="online_semantic_observer_conceptgraph_native_scenegraph_min_views_per_object" default="1"/>
+  <arg name="online_semantic_observer_conceptgraph_native_scenegraph_masking_option" default="red_outline"/>
+
+  <node pkg="tf2_ros"
+        type="static_transform_publisher"
+        name="smart_car_lidar_static_tf"
+        args="0.10 0.0 0.22 0.0 0.0 0.0 $(arg base_frame) $(arg lidar_frame)"/>
+  <node pkg="tf2_ros"
+        type="static_transform_publisher"
+        name="smart_car_imu_static_tf"
+        args="0.0 0.0 0.10 0.0 0.0 0.0 $(arg base_frame) smart_car/imu_link"/>
+  <node pkg="tf2_ros"
+        type="static_transform_publisher"
+        name="smart_car_depth_camera_static_tf"
+        args="0.34 0.0 0.06 0.0 0.0 0.0 $(arg base_frame) smart_car/depth_camera_link"/>
+  <node pkg="tf2_ros"
+        type="static_transform_publisher"
+        name="smart_car_front_camera_static_tf"
+        args="0.36 0.0 0.13 0.0 0.0 0.0 $(arg base_frame) smart_car/front_camera_link"/>
+
+  <group if="$(arg start_gazebo_truth_pose_bridge)">
+    <node pkg="semantic_lio_fusion"
+          type="gazebo_model_state_pose_bridge.py"
+          name="gazebo_model_state_pose_bridge"
+          output="screen"
+          args="--model-name smart_car --odom-topic $(arg gazebo_truth_odom_topic) --world-frame $(arg map_frame) --base-frame $(arg base_frame)"/>
+  </group>
+
+  <group if="$(arg start_lightweight_scan_mapper)">
+    <node pkg="semantic_lio_fusion"
+          type="lightweight_scan_mapper.py"
+          name="lightweight_scan_mapper"
+          output="screen">
+      <param name="scan_topic" value="$(arg lightweight_scan_topic)"/>
+      <param name="odom_topic" value="$(arg gazebo_truth_odom_topic)"/>
+      <param name="map_topic" value="/semantic_lio_fusion/lio_occupancy_grid"/>
+      <param name="fused_map_topic" value="/semantic_lio_fusion/fused_costmap"/>
+      <param name="semantic_map_topic" value="/semantic_lio_fusion/semantic_object_costmap"/>
+      <param name="status_topic" value="/semantic_lio_fusion/status"/>
+      <param name="map_frame" value="$(arg map_frame)"/>
+      <param name="scene_graph_store_root" value="$(arg scene_graph_store_root)"/>
+      <param name="semantic_reload_sec" value="$(arg semantic_reload_sec)"/>
+      <param name="map_resolution" value="$(arg map_resolution)"/>
+      <param name="origin_x" value="$(arg origin_x)"/>
+      <param name="origin_y" value="$(arg origin_y)"/>
+      <param name="width" value="$(arg width)"/>
+      <param name="height" value="$(arg height)"/>
+      <param name="initial_occupancy_map" value="$(arg initial_occupancy_map)"/>
+      <param name="publish_rate_hz" value="$(arg publish_rate_hz)"/>
+      <param name="occupied_max_range" value="$(arg occupied_max_range)"/>
+      <param name="drop_max_range_points" value="$(arg drop_no_return_as_occupied)"/>
+      <param name="max_range_margin" value="$(arg no_return_range_margin)"/>
+      <param name="raytrace_free_space" value="$(arg raytrace_free_space)"/>
+      <param name="raytrace_max_range" value="$(arg raytrace_max_range)"/>
+    </node>
+  </group>
+
+  <group if="$(arg start_pointcloud_bev_navigation)">
+    <include file="$(find semantic_lio_fusion)/launch/pointcloud_bev_move_base.launch">
+      <arg name="scan_topic" value="/smart_car/scan"/>
+      <arg name="cmd_vel_topic" value="$(arg cmd_vel_topic)"/>
+      <arg name="odom_topic" value="$(arg gazebo_truth_odom_topic)"/>
+      <arg name="robot_base_frame" value="$(arg base_frame)"/>
+      <arg name="global_frame" value="$(arg map_frame)"/>
+      <arg name="global_map_topic" value="$(arg pointcloud_bev_global_map_topic)"/>
+      <arg name="global_costmap_config" value="$(arg pointcloud_bev_global_costmap_config)"/>
+      <arg name="local_costmap_config" value="$(arg pointcloud_bev_local_costmap_config)"/>
+    </include>
+  </group>
+
+  <group if="$(arg start_autonomous_search)">
+    <include file="$(find semantic_lio_fusion)/launch/autonomous_search.launch">
+      <arg name="goal" value="$(arg autonomous_search_goal)"/>
+      <arg name="instruction" value="$(arg autonomous_search_instruction)"/>
+      <arg name="wait_for_runtime_instruction" value="$(arg autonomous_search_wait_for_runtime_instruction)"/>
+      <arg name="execute" value="$(arg autonomous_search_execute)"/>
+      <arg name="verify_after_object_navigation" value="$(arg autonomous_search_verify)"/>
+      <arg name="move_base_timeout_sec" value="$(arg autonomous_search_move_base_timeout_sec)"/>
+      <arg name="occupancy_topic" value="/semantic_lio_fusion/lio_occupancy_grid"/>
+      <arg name="odom_topic" value="$(arg gazebo_truth_odom_topic)"/>
+      <arg name="semantic_json_topic" value="/semantic_lio_fusion/semantic_objects"/>
+      <arg name="marker_topic" value="/semantic_lio_fusion/object_markers"/>
+      <arg name="rgb_topic" value="$(arg gazebo_rgb_topic)"/>
+      <arg name="search_markers_topic" value="$(arg autonomous_search_markers_topic)"/>
+      <arg name="qqbot_instruction_topic" value="$(arg autonomous_search_qqbot_instruction_topic)"/>
+      <arg name="reasoner_type" value="$(arg autonomous_search_reasoner_type)"/>
+      <arg name="verification_type" value="$(arg autonomous_search_verification_type)"/>
+      <arg name="llm_env_file" value="$(arg autonomous_search_llm_env_file)"/>
+      <arg name="vlm_env_file" value="$(arg autonomous_search_vlm_env_file)"/>
+      <arg name="llm_model" value="$(arg autonomous_search_llm_model)"/>
+      <arg name="vlm_model" value="$(arg autonomous_search_vlm_model)"/>
+      <arg name="api_base" value="$(arg autonomous_search_api_base)"/>
+      <arg name="task_max_navigation_failures" value="$(arg autonomous_search_task_max_navigation_failures)"/>
+      <arg name="task_max_verification_failures" value="$(arg autonomous_search_task_max_verification_failures)"/>
+      <arg name="task_max_total_ticks" value="$(arg autonomous_search_task_max_total_ticks)"/>
+      <arg name="task_max_runtime_sec" value="$(arg autonomous_search_task_max_runtime_sec)"/>
+      <arg name="log_enabled" value="$(arg autonomous_search_log_enabled)"/>
+      <arg name="log_dir" value="$(arg autonomous_search_log_dir)"/>
+      <arg name="auto_patrol_enabled" value="$(arg autonomous_search_auto_patrol_enabled)"/>
+      <arg name="auto_patrol_require_world_model_verified" value="$(arg autonomous_search_auto_patrol_require_world_model_verified)"/>
+      <arg name="auto_patrol_require_search_execution" value="$(arg autonomous_search_auto_patrol_require_search_execution)"/>
+      <arg name="auto_patrol_route" value="$(arg autonomous_search_auto_patrol_route)"/>
+      <arg name="auto_patrol_mode" value="$(arg autonomous_search_auto_patrol_mode)"/>
+      <arg name="auto_patrol_cmd_vel_topic" value="$(arg cmd_vel_topic)"/>
+      <arg name="auto_patrol_odom_topic" value="$(arg gazebo_truth_odom_topic)"/>
+      <arg name="auto_patrol_status_topic" value="$(arg autonomous_search_auto_patrol_status_topic)"/>
+      <arg name="auto_patrol_active_goal_topic" value="$(arg autonomous_search_auto_patrol_active_goal_topic)"/>
+      <arg name="auto_patrol_goal_timeout" value="$(arg autonomous_search_auto_patrol_goal_timeout)"/>
+      <arg name="auto_patrol_goal_tolerance" value="$(arg autonomous_search_auto_patrol_goal_tolerance)"/>
+      <arg name="auto_patrol_yaw_tolerance" value="$(arg autonomous_search_auto_patrol_yaw_tolerance)"/>
+      <arg name="auto_patrol_dwell_scale" value="$(arg autonomous_search_auto_patrol_dwell_scale)"/>
+      <arg name="auto_patrol_linear_speed" value="$(arg autonomous_search_auto_patrol_linear_speed)"/>
+      <arg name="auto_patrol_angular_speed" value="$(arg autonomous_search_auto_patrol_angular_speed)"/>
+      <arg name="auto_patrol_control_rate" value="$(arg autonomous_search_auto_patrol_control_rate)"/>
+      <arg name="auto_patrol_start_index" value="$(arg autonomous_search_auto_patrol_start_index)"/>
+      <arg name="auto_patrol_max_goals" value="$(arg autonomous_search_auto_patrol_max_goals)"/>
+      <arg name="auto_patrol_avoid_duplicate_executor" value="$(arg autonomous_search_auto_patrol_avoid_duplicate_executor)"/>
+      <arg name="auto_patrol_stop_on_new_task" value="$(arg autonomous_search_auto_patrol_stop_on_new_task)"/>
+      <arg name="auto_patrol_stop_on_shutdown" value="$(arg autonomous_search_auto_patrol_stop_on_shutdown)"/>
+      <arg name="auto_patrol_log_dir" value="$(arg autonomous_search_auto_patrol_log_dir)"/>
+    </include>
+  </group>
+
+  <group if="$(arg start_openclaw_qqbot_instruction_bridge)">
+    <node pkg="semantic_lio_fusion"
+          type="openclaw_qqbot_instruction_bridge.py"
+          name="openclaw_qqbot_instruction_bridge"
+          output="screen"
+          args="--sessions-dir $(arg openclaw_qqbot_sessions_dir) --state-path $(arg openclaw_qqbot_bridge_state_path) --topic $(arg autonomous_search_qqbot_instruction_topic)">
+      <param name="require_prefix" value="$(arg openclaw_qqbot_bridge_require_prefix)"/>
+    </node>
+  </group>
+
+  <group if="$(arg start_online_semantic_observer)">
+    <node pkg="semantic_lio_fusion"
+          type="online_semantic_observer.py"
+          name="online_semantic_observer"
+          output="screen">
+      <param name="scene_graph_store_root" value="$(arg scene_graph_store_root)"/>
+      <param name="rgb_topic" value="$(arg gazebo_rgb_topic)"/>
+      <param name="depth_topic" value="$(arg gazebo_depth_topic)"/>
+      <param name="camera_info_topic" value="$(arg gazebo_camera_info_topic)"/>
+      <param name="odom_topic" value="$(arg gazebo_truth_odom_topic)"/>
+      <param name="map_frame" value="$(arg map_frame)"/>
+      <param name="perception_classes" value="$(arg online_semantic_observer_classes)"/>
+      <param name="interval_sec" value="$(arg online_semantic_observer_interval_sec)"/>
+      <param name="segmentation_interval_sec" value="$(arg online_semantic_observer_segmentation_interval_sec)"/>
+      <param name="force_segmentation_every_frame" value="$(arg online_semantic_observer_force_segmentation_every_frame)"/>
+      <param name="segmentation_first_frame" value="$(arg online_semantic_observer_segmentation_first_frame)"/>
+      <param name="min_confidence" value="$(arg online_semantic_observer_min_confidence)"/>
+      <param name="bbox_min_confidence" value="$(arg online_semantic_observer_bbox_min_confidence)"/>
+      <param name="depth_max_m" value="$(arg online_semantic_observer_depth_max_m)"/>
+      <param name="max_object_points" value="$(arg online_semantic_observer_max_object_points)"/>
+      <param name="env_file" value="$(arg online_semantic_observer_env_file)"/>
+      <param name="log_dir" value="$(arg online_semantic_observer_log_dir)"/>
+      <param name="grounded_sam_box_threshold" value="$(arg online_semantic_observer_grounded_sam_box_threshold)"/>
+      <param name="grounded_sam_text_threshold" value="$(arg online_semantic_observer_grounded_sam_text_threshold)"/>
+      <param name="grounded_sam_nms_threshold" value="$(arg online_semantic_observer_grounded_sam_nms_threshold)"/>
+      <param name="grounded_sam_enable_sam" value="$(arg online_semantic_observer_grounded_sam_enable_sam)"/>
+      <param name="grounded_sam_service_url" value="$(arg online_semantic_observer_grounded_sam_service_url)"/>
+      <param name="grounded_sam_service_timeout_sec" value="$(arg online_semantic_observer_grounded_sam_service_timeout_sec)"/>
+      <param name="grounded_sam_service_image_dir" value="$(arg online_semantic_observer_grounded_sam_service_image_dir)"/>
+      <param name="grounded_sam_service_mask_dir" value="$(arg online_semantic_observer_grounded_sam_service_mask_dir)"/>
+      <param name="conceptgraph_native_workspace_root" value="$(arg online_semantic_observer_conceptgraph_native_workspace_root)"/>
+      <param name="conceptgraph_native_scene_id" value="$(arg online_semantic_observer_conceptgraph_native_scene_id)"/>
+      <param name="conceptgraph_native_live_detection" value="$(arg online_semantic_observer_conceptgraph_native_live_detection)"/>
+      <param name="conceptgraph_native_min_keyframes" value="$(arg online_semantic_observer_conceptgraph_native_min_keyframes)"/>
+      <param name="conceptgraph_native_run_every_keyframes" value="$(arg online_semantic_observer_conceptgraph_native_run_every_keyframes)"/>
+      <param name="conceptgraph_native_max_keyframes" value="$(arg online_semantic_observer_conceptgraph_native_max_keyframes)"/>
+      <param name="conceptgraph_native_root" value="$(arg online_semantic_observer_conceptgraph_native_root)"/>
+      <param name="conceptgraph_native_env" value="$(arg online_semantic_observer_conceptgraph_native_env)"/>
+      <param name="conceptgraph_native_mamba_root_prefix" value="$(arg online_semantic_observer_conceptgraph_native_mamba_root_prefix)"/>
+      <param name="conceptgraph_native_class_set" value="$(arg online_semantic_observer_conceptgraph_native_class_set)"/>
+      <param name="conceptgraph_native_save_suffix" value="$(arg online_semantic_observer_conceptgraph_native_save_suffix)"/>
+      <param name="conceptgraph_native_stride" value="$(arg online_semantic_observer_conceptgraph_native_stride)"/>
+      <param name="conceptgraph_native_mask_conf_threshold" value="$(arg online_semantic_observer_conceptgraph_native_mask_conf_threshold)"/>
+      <param name="conceptgraph_native_timeout_sec" value="$(arg online_semantic_observer_conceptgraph_native_timeout_sec)"/>
+      <param name="conceptgraph_native_precompute_detections_with_service" value="$(arg online_semantic_observer_conceptgraph_native_precompute_detections_with_service)"/>
+      <param name="conceptgraph_native_detection_service_url" value="$(arg online_semantic_observer_conceptgraph_native_detection_service_url)"/>
+      <param name="conceptgraph_native_detection_service_timeout_sec" value="$(arg online_semantic_observer_conceptgraph_native_detection_service_timeout_sec)"/>
+      <param name="conceptgraph_native_detection_service_box_threshold" value="$(arg online_semantic_observer_conceptgraph_native_detection_service_box_threshold)"/>
+      <param name="conceptgraph_native_detection_service_text_threshold" value="$(arg online_semantic_observer_conceptgraph_native_detection_service_text_threshold)"/>
+      <param name="conceptgraph_native_detection_service_nms_threshold" value="$(arg online_semantic_observer_conceptgraph_native_detection_service_nms_threshold)"/>
+      <param name="conceptgraph_native_detection_service_min_confidence" value="$(arg online_semantic_observer_conceptgraph_native_detection_service_min_confidence)"/>
+      <param name="conceptgraph_native_build_scenegraph" value="$(arg online_semantic_observer_conceptgraph_native_build_scenegraph)"/>
+      <param name="conceptgraph_native_scenegraph_timeout_sec" value="$(arg online_semantic_observer_conceptgraph_native_scenegraph_timeout_sec)"/>
+      <param name="conceptgraph_native_scenegraph_min_views_per_object" value="$(arg online_semantic_observer_conceptgraph_native_scenegraph_min_views_per_object)"/>
+      <param name="conceptgraph_native_scenegraph_masking_option" value="$(arg online_semantic_observer_conceptgraph_native_scenegraph_masking_option)"/>
+    </node>
+  </group>
+</launch>

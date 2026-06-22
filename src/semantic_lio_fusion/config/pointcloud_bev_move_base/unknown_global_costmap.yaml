@@ -1,0 +1,23 @@
+global_costmap:
+  global_frame: world
+  robot_base_frame: smart_car/base_link
+  update_frequency: 2.0
+  publish_frequency: 1.0
+  rolling_window: false
+  width: 55.0
+  height: 28.0
+  resolution: 0.10
+  transform_tolerance: 0.5
+  plugins:
+    - {name: static_layer, type: "costmap_2d::StaticLayer"}
+    - {name: obstacle_layer, type: "costmap_2d::ObstacleLayer"}
+    - {name: inflation_layer, type: "costmap_2d::InflationLayer"}
+
+  static_layer:
+    enabled: true
+    map_topic: /semantic_lio_fusion/lio_occupancy_grid
+    subscribe_to_updates: false
+    first_map_only: false
+    track_unknown_space: true
+    use_maximum: true
+    trinary_costmap: true
