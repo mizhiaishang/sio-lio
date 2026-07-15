@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+export OPENCLAW_HOME="${OPENCLAW_HOME:-$ROOT_DIR}"
+export OPENCLAW_STATE_DIR="${OPENCLAW_STATE_DIR:-$ROOT_DIR/.openclaw}"
+export OPENCLAW_CONFIG_PATH="${OPENCLAW_CONFIG_PATH:-$OPENCLAW_STATE_DIR/openclaw.json}"
+
+GLM_ENV_FILE="${OPENCLAW_GLM_ENV_FILE:-$ROOT_DIR/../deps/conceptgraph/env_vars.private.bash}"
+if [[ -f "$GLM_ENV_FILE" ]]; then
+  set -a
+  # shellcheck disable=SC1090
+  source "$GLM_ENV_FILE"
+  set +a
+fi
+
+export OPENAI_BASE_URL="${OPENAI_BASE_URL:-${OPENAI_API_BASE:-}}"
+export CUSTOM_API_KEY="${CUSTOM_API_KEY:-${OPENAI_API_KEY:-${INFINI_AI_API_KEY:-}}}"
+
+exec "$ROOT_DIR/node_modules/.bin/openclaw" "$@"

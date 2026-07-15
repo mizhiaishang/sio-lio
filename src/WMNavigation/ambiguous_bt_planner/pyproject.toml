@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ambiguous-bt-planner"
+version = "0.1.0"
+description = "Standalone fuzzy instruction to action sequence and behavior tree planner"
+requires-python = ">=3.8"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ambiguous_bt_planner*"]
+
+[project.scripts]
+ambiguous-bt-plan = "ambiguous_bt_planner.cli:main"

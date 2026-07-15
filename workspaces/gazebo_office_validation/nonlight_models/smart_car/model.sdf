@@ -1,0 +1,261 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="smart_car">
+    <pose>0 0 0 0 0 0</pose>
+
+    <link name="base_link">
+      <pose>0 0 0.12 0 0 0</pose>
+      <gravity>false</gravity>
+      <kinematic>true</kinematic>
+      <inertial>
+        <mass>8.0</mass>
+        <inertia>
+          <ixx>0.12</ixx>
+          <iyy>0.18</iyy>
+          <izz>0.22</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <box>
+            <size>0.62 0.42 0.18</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.05 0.32 0.85 1</ambient>
+          <diffuse>0.05 0.32 0.85 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <collision name="base_collision">
+        <pose>0.0 0 0.0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.42 0.34 0.12</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.8</mu>
+              <mu2>0.8</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+
+    <link name="front_bumper">
+      <pose>0.35 0 0.19 0 0 0</pose>
+      <gravity>false</gravity>
+      <visual name="front_visual">
+        <geometry>
+          <box>
+            <size>0.04 0.44 0.08</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.95 0.55 0.05 1</ambient>
+          <diffuse>0.95 0.55 0.05 1</diffuse>
+        </material>
+      </visual>
+      <collision name="front_bumper_collision">
+        <geometry>
+          <box>
+            <size>0.04 0.44 0.08</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="front_bumper_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>front_bumper</child>
+    </joint>
+
+
+
+
+
+    <link name="imu_link">
+      <pose>0 0 0.22 0 0 0</pose>
+      <gravity>false</gravity>
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>0.06 0.04 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.18 0.18 0.18 1</ambient>
+          <diffuse>0.18 0.18 0.18 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="imu" type="imu">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <plugin name="imu_controller" filename="libgazebo_ros_imu_sensor.so">
+          <ros>
+            <remapping>~/out:=/smart_car/imu</remapping>
+          </ros>
+          <frame_name>smart_car/imu_link</frame_name>
+        </plugin>
+      </sensor>
+    </link>
+
+    <joint name="imu_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>imu_link</child>
+    </joint>
+
+
+
+    <link name="front_camera_link">
+      <pose>0.36 0 0.25 0 0 0</pose>
+      <gravity>false</gravity>
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>0.05 0.12 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="front_camera" type="camera">
+        <always_on>true</always_on>
+        <update_rate>8</update_rate>
+        <camera>
+          <horizontal_fov>1.047</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>30.0</far>
+          </clip>
+        </camera>
+        <plugin name="front_camera_controller" filename="libgazebo_ros_camera.so">
+          <ros>
+            <remapping>smart_car/front_camera/image_raw:=/smart_car/front_camera/image_raw</remapping>
+            <remapping>smart_car/front_camera/camera_info:=/smart_car/front_camera/camera_info</remapping>
+          </ros>
+          <camera_name>smart_car/front_camera</camera_name>
+          <frame_name>smart_car/front_camera_link</frame_name>
+        </plugin>
+      </sensor>
+    </link>
+
+    <joint name="front_camera_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>front_camera_link</child>
+    </joint>
+
+    <link name="lidar_link">
+      <pose>0.10 0 0.34 0 0 0</pose>
+      <gravity>false</gravity>
+      <visual name="visual">
+        <geometry>
+          <cylinder>
+            <radius>0.08</radius>
+            <length>0.06</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.15 0.15 0.15 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="laser" type="ray">
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <update_rate>3</update_rate>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>120</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.08</min>
+            <max>12.0</max>
+            <resolution>0.02</resolution>
+          </range>
+        </ray>
+        <plugin name="laser_controller" filename="libgazebo_ros_ray_sensor.so">
+          <ros>
+            <remapping>~/out:=/smart_car/scan</remapping>
+          </ros>
+          <output_type>sensor_msgs/LaserScan</output_type>
+          <frame_name>smart_car/lidar_link</frame_name>
+        </plugin>
+      </sensor>
+    </link>
+
+    <joint name="lidar_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>lidar_link</child>
+    </joint>
+
+    <link name="depth_camera_link">
+      <pose>0.34 0 0.18 0 0 0</pose>
+      <gravity>false</gravity>
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>0.04 0.16 0.04</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.0 0.45 0.35 1</ambient>
+          <diffuse>0.0 0.45 0.35 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="depth_camera" type="depth">
+        <always_on>true</always_on>
+        <update_rate>5</update_rate>
+        <camera>
+          <horizontal_fov>1.047</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.1</near>
+            <far>30.0</far>
+          </clip>
+        </camera>
+        <plugin name="depth_camera_controller" filename="libgazebo_ros_camera.so">
+          <ros>
+            <remapping>smart_car/depth_camera/image_raw:=/smart_car/depth_camera/rgb/image_raw</remapping>
+            <remapping>smart_car/depth_camera/camera_info:=/smart_car/depth_camera/rgb/camera_info</remapping>
+            <remapping>smart_car/depth_camera/depth/image_raw:=/smart_car/depth_camera/depth/image_raw</remapping>
+            <remapping>smart_car/depth_camera/depth/camera_info:=/smart_car/depth_camera/depth/camera_info</remapping>
+            <remapping>smart_car/depth_camera/points:=/smart_car/depth_camera/depth/points</remapping>
+          </ros>
+          <camera_name>smart_car/depth_camera</camera_name>
+          <frame_name>smart_car/depth_camera_link</frame_name>
+          <min_depth>0.2</min_depth>
+          <max_depth>30.0</max_depth>
+        </plugin>
+      </sensor>
+    </link>
+
+    <joint name="depth_camera_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>depth_camera_link</child>
+    </joint>
+
+  </model>
+</sdf>

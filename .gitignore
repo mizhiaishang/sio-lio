@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ROS2 / colcon build products
+build/
+install/
+log/
+build_ros2/
+install_ros2/
+log_ros2/
+
+# Runtime outputs
+/runtime/
+remote-desktop/logs/
+workspaces/gazebo_office_validation/runtime_logs/
+workspaces/gazebo_office_validation/autonomous_search_logs/
+workspaces/gazebo_office_validation/conceptgraph_native_online/
+workspaces/gazebo_office_validation/semantic_lio_store/
+
+# External dependencies and model weights are installed separately.
+deps/
+
+# Node dependencies
+openclaw/node_modules/
+
+# Local OpenClaw runtime/session state and credentials
+openclaw/.openclaw/
+
+# Local environment and secret files
+.env
+*.env
+!configs/runtime/runtime.env
+src/WMNavigation/.env
+configs/vnc/passwd
+configs/vnc/*passwd*
+configs/vnc/*password*
+
+# OS/editor noise
+.DS_Store
+*.swp
+*.swo
+*~

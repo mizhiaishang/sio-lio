@@ -1,0 +1,1550 @@
+route_id: gazebo_office_full_patrol_nav2_safe_executable
+frame_id: world
+description: Nav2 executable patrol route. Semantic inspection waypoints are
+  kept, and static-map-visible transit goals are inserted for long or turning moves.
+start: FrontEntrance
+finish: BackEntrance
+waypoints:
+- id: wp_01
+  name: FrontEntrance
+  type: entrance
+  pose:
+    x: 0.0
+    y: 0.8
+    z: 0.0
+    yaw: 0.0
+  inspection:
+    dwell_sec: 5.0
+    sensor_mode: rgbd_lidar
+    notes: Check entrance visibility, static obstacles, and reception area.
+  navigation:
+    desired_x: 0.0
+    desired_y: 0.8
+    clearance_m: 0.75
+    connected_component: 4
+    snap_distance_m: 0.0
+- id: wp_02
+  name: PublicBathroomA
+  type: bathroom
+  pose:
+    x: 6.15
+    y: 1.4
+    z: 0.0
+    yaw: 0.5116
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check doorway and nearby corridor clearance.
+  navigation:
+    desired_x: 9.0
+    desired_y: 1.4
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 2.85
+- id: wp_03
+  name: PublicBathroomB
+  type: bathroom
+  pose:
+    x: 12.1
+    y: 4.35
+    z: 0.0
+    yaw: -1.5708
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check doorway and nearby corridor clearance.
+  navigation:
+    desired_x: 12.1
+    desired_y: 1.4
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 2.95
+- id: wp_04
+  name: PublicCafe
+  type: cafe
+  pose:
+    x: 12.35
+    y: 4.35
+    z: 0.0
+    yaw: 0.8851
+  inspection:
+    dwell_sec: 5.0
+    sensor_mode: rgbd_lidar
+    notes: Check public items, tables, counters, and walkable clearance.
+  navigation:
+    desired_x: 13.7
+    desired_y: 4.05
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 1.383
+- id: wp_05
+  name: PublicCubicle_25
+  type: cubicle
+  pose:
+    x: 5.9
+    y: 7.5
+    z: 0.0
+    yaw: 0.0
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: 7.5
+    desired_y: 7.5
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 1.6
+- id: wp_06
+  name: PublicCubicle_26
+  type: cubicle
+  pose:
+    x: 5.9
+    y: 13.5
+    z: 0.0
+    yaw: 0.0
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: 7.5
+    desired_y: 13.5
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 1.6
+- id: wp_07
+  name: PublicCubicle_27
+  type: cubicle
+  pose:
+    x: 12.35
+    y: 9.15
+    z: 0.0
+    yaw: 0.8593
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: 13.6
+    desired_y: 9.15
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 1.25
+- id: wp_08
+  name: PublicCubicle_28
+  type: cubicle
+  pose:
+    x: 12.35
+    y: 9.15
+    z: 0.0
+    yaw: 0.4314
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: 15.5
+    desired_y: 9.15
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 3.15
+- id: wp_09
+  name: PublicCubicle_29
+  type: cubicle
+  pose:
+    x: 16.85
+    y: 13.6
+    z: 0.0
+    yaw: -1.3895
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: 17.4
+    desired_y: 9.15
+    clearance_m: 1.198
+    connected_component: 4
+    snap_distance_m: 4.484
+- id: wp_10
+  name: PublicCubicle_30
+  type: cubicle
+  pose:
+    x: 18.75
+    y: 13.6
+    z: 0.0
+    yaw: -1.3895
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: 19.3
+    desired_y: 9.15
+    clearance_m: 1.198
+    connected_component: 4
+    snap_distance_m: 4.484
+- id: wp_11
+  name: PublicMeetingRoomA
+  type: meeting_room
+  pose:
+    x: 18.0
+    y: 14.15
+    z: 0.0
+    yaw: 1.5708
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: 18.0
+    desired_y: 14.15
+    clearance_m: 1.65
+    connected_component: 4
+    snap_distance_m: 0.0
+- id: wp_12
+  name: PublicMeetingRoomD
+  type: meeting_room
+  pose:
+    x: 8.9
+    y: 17.15
+    z: 0.0
+    yaw: 1.5708
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: 8.9
+    desired_y: 17.15
+    clearance_m: 1.75
+    connected_component: 4
+    snap_distance_m: 0.0
+- id: wp_13
+  name: PublicMeetingRoomE
+  type: meeting_room
+  pose:
+    x: 4.3
+    y: 17.95
+    z: 0.0
+    yaw: 1.5708
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: 4.3
+    desired_y: 17.15
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 0.8
+- id: wp_14
+  name: PublicMeetingRoomC
+  type: meeting_room
+  pose:
+    x: 5.75
+    y: 14.15
+    z: 0.0
+    yaw: -2.7271
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: 1.95
+    desired_y: 13.6
+    clearance_m: 1.198
+    connected_component: 4
+    snap_distance_m: 3.84
+- id: wp_15
+  name: PublicMeetingRoomB
+  type: meeting_room
+  pose:
+    x: 5.85
+    y: 7.5
+    z: 0.0
+    yaw: 3.1416
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: 1.95
+    desired_y: 7.5
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 3.9
+- id: wp_16
+  name: PrivateMeetingRoomB
+  type: meeting_room
+  pose:
+    x: -5.9
+    y: 14.25
+    z: 0.0
+    yaw: -0.4636
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: -2.05
+    desired_y: 13.6
+    clearance_m: 1.149
+    connected_component: 4
+    snap_distance_m: 3.904
+- id: wp_17
+  name: PrivateMeetingRoomA
+  type: meeting_room
+  pose:
+    x: -5.65
+    y: 7.5
+    z: 0.0
+    yaw: 0.0
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: -2.05
+    desired_y: 7.5
+    clearance_m: 0.9
+    connected_component: 4
+    snap_distance_m: 3.6
+- id: wp_18
+  name: PrivateMeetingRoomC
+  type: meeting_room
+  pose:
+    x: -12.9
+    y: 6.85
+    z: 0.0
+    yaw: -1.205
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: -12.0
+    desired_y: 6.85
+    clearance_m: 0.8
+    connected_component: 4
+    snap_distance_m: 0.9
+- id: wp_19
+  name: PrivateMeetingRoomD
+  type: meeting_room
+  pose:
+    x: -18.1
+    y: 5.45
+    z: 0.0
+    yaw: -1.5708
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: -18.1
+    desired_y: 6.85
+    clearance_m: 0.75
+    connected_component: 4
+    snap_distance_m: 1.4
+- id: wp_20
+  name: PrivateMeetingRoomE
+  type: meeting_room
+  pose:
+    x: -24.2
+    y: 6.85
+    z: 0.0
+    yaw: -1.5708
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: -24.2
+    desired_y: 6.85
+    clearance_m: 2.2
+    connected_component: 4
+    snap_distance_m: 0.0
+- id: wp_21
+  name: PrivateCubicle_31
+  type: cubicle
+  pose:
+    x: -19.5
+    y: 9.75
+    z: 0.0
+    yaw: -2.1588
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: -19.5
+    desired_y: 7.5
+    clearance_m: 0.95
+    connected_component: 4
+    snap_distance_m: 2.25
+- id: wp_22
+  name: PrivateCubicle_32
+  type: cubicle
+  pose:
+    x: -19.5
+    y: 14.25
+    z: 0.0
+    yaw: -2.1588
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: -19.5
+    desired_y: 12.0
+    clearance_m: 0.95
+    connected_component: 4
+    snap_distance_m: 2.25
+- id: wp_23
+  name: PrivateCubicle_33
+  type: cubicle
+  pose:
+    x: -19.5
+    y: 14.25
+    z: 0.0
+    yaw: 2.1588
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: -19.5
+    desired_y: 16.5
+    clearance_m: 0.95
+    connected_component: 4
+    snap_distance_m: 2.25
+- id: wp_24
+  name: PrivateCubicle_34
+  type: cubicle
+  pose:
+    x: -10.5
+    y: 9.75
+    z: 0.0
+    yaw: -2.1588
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: -10.5
+    desired_y: 7.5
+    clearance_m: 0.95
+    connected_component: 4
+    snap_distance_m: 2.25
+- id: wp_25
+  name: PrivateCubicle_35
+  type: cubicle
+  pose:
+    x: -10.5
+    y: 14.25
+    z: 0.0
+    yaw: -2.1588
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: -10.5
+    desired_y: 12.0
+    clearance_m: 0.95
+    connected_component: 4
+    snap_distance_m: 2.25
+- id: wp_26
+  name: PrivateCubicle_36
+  type: cubicle
+  pose:
+    x: -10.5
+    y: 14.25
+    z: 0.0
+    yaw: 2.1588
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: -10.5
+    desired_y: 16.5
+    clearance_m: 0.95
+    connected_component: 4
+    snap_distance_m: 2.25
+- id: wp_27
+  name: PrivateCafe
+  type: cafe
+  pose:
+    x: -23.75
+    y: 13.6
+    z: 0.0
+    yaw: 3.1416
+  inspection:
+    dwell_sec: 5.0
+    sensor_mode: rgbd_lidar
+    notes: Check public items, tables, counters, and walkable clearance.
+  navigation:
+    desired_x: -23.75
+    desired_y: 13.6
+    clearance_m: 1.25
+    connected_component: 4
+    snap_distance_m: 0.0
+- id: wp_28
+  name: PrivateOfficeD
+  type: office
+  pose:
+    x: -22.0
+    y: 16.0
+    z: 0.0
+    yaw: 2.0344
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check private office entrance and obstacle clearance.
+  navigation:
+    desired_x: -23.0
+    desired_y: 16.0
+    clearance_m: 0.85
+    connected_component: 4
+    snap_distance_m: 1.0
+- id: wp_29
+  name: PrivateOfficeC
+  type: office
+  pose:
+    x: -21.95
+    y: 17.5
+    z: 0.0
+    yaw: 1.3024
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check private office entrance and obstacle clearance.
+  navigation:
+    desired_x: -21.4
+    desired_y: 17.5
+    clearance_m: 0.85
+    connected_component: 4
+    snap_distance_m: 0.55
+- id: wp_30
+  name: PrivateOfficeB
+  type: office
+  pose:
+    x: -16.8
+    y: 18.55
+    z: 0.0
+    yaw: 1.5708
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check private office entrance and obstacle clearance.
+  navigation:
+    desired_x: -16.8
+    desired_y: 17.5
+    clearance_m: 0.75
+    connected_component: 4
+    snap_distance_m: 1.05
+- id: wp_31
+  name: PrivateOfficeA
+  type: office
+  pose:
+    x: -12.9
+    y: 17.5
+    z: 0.0
+    yaw: 1.2341
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check private office entrance and obstacle clearance.
+  navigation:
+    desired_x: -12.2
+    desired_y: 17.5
+    clearance_m: 0.8
+    connected_component: 4
+    snap_distance_m: 0.7
+- id: wp_32
+  name: PrivateBathroomB
+  type: bathroom
+  pose:
+    x: -7.6
+    y: 18.55
+    z: 0.0
+    yaw: 1.5708
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check doorway and nearby corridor clearance.
+  navigation:
+    desired_x: -7.6
+    desired_y: 17.9
+    clearance_m: 0.75
+    connected_component: 4
+    snap_distance_m: 0.65
+- id: wp_33
+  name: PrivateBathroomA
+  type: bathroom
+  pose:
+    x: -4.5
+    y: 17.9
+    z: 0.0
+    yaw: 1.5708
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check doorway and nearby corridor clearance.
+  navigation:
+    desired_x: -4.5
+    desired_y: 17.9
+    clearance_m: 1.15
+    connected_component: 4
+    snap_distance_m: 0.0
+- id: wp_34
+  name: BackEntrance
+  type: entrance
+  pose:
+    x: 0.0
+    y: 20.5
+    z: 0.0
+    yaw: 3.1416
+  inspection:
+    dwell_sec: 5.0
+    sensor_mode: rgbd_lidar
+    notes: Check entrance visibility, static obstacles, and reception area.
+  navigation:
+    desired_x: 0.0
+    desired_y: 20.5
+    clearance_m: 1.95
+    connected_component: 4
+    snap_distance_m: 0.0
+path_points:
+- id: wp_01
+  name: FrontEntrance
+  type: entrance
+  pose:
+    x: 0.0
+    y: 0.8
+    z: 0.0
+    yaw: 0.0
+  inspection:
+    dwell_sec: 5.0
+    sensor_mode: rgbd_lidar
+    notes: Check entrance visibility, static obstacles, and reception area.
+  navigation:
+    desired_x: 0.0
+    desired_y: 0.8
+    clearance_m: 0.75
+    connected_component: 4
+    snap_distance_m: 0.0
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_02
+  name: PublicBathroomA
+  type: bathroom
+  pose:
+    x: 6.15
+    y: 1.4
+    z: 0.0
+    yaw: 0.5116
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check doorway and nearby corridor clearance.
+  navigation:
+    desired_x: 9.0
+    desired_y: 1.4
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 2.85
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_03
+  name: PublicBathroomB
+  type: bathroom
+  pose:
+    x: 12.1
+    y: 4.35
+    z: 0.0
+    yaw: -1.5708
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check doorway and nearby corridor clearance.
+  navigation:
+    desired_x: 12.1
+    desired_y: 1.4
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 2.95
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_04
+  name: PublicCafe
+  type: cafe
+  pose:
+    x: 12.35
+    y: 4.35
+    z: 0.0
+    yaw: 0.8851
+  inspection:
+    dwell_sec: 5.0
+    sensor_mode: rgbd_lidar
+    notes: Check public items, tables, counters, and walkable clearance.
+  navigation:
+    desired_x: 13.7
+    desired_y: 4.05
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 1.383
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_05
+  name: PublicCubicle_25
+  type: cubicle
+  pose:
+    x: 5.9
+    y: 7.5
+    z: 0.0
+    yaw: 0.0
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: 7.5
+    desired_y: 7.5
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 1.6
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_06
+  name: PublicCubicle_26
+  type: cubicle
+  pose:
+    x: 5.9
+    y: 13.5
+    z: 0.0
+    yaw: 0.0
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: 7.5
+    desired_y: 13.5
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 1.6
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_07
+  name: PublicCubicle_27
+  type: cubicle
+  pose:
+    x: 12.35
+    y: 9.15
+    z: 0.0
+    yaw: 0.8593
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: 13.6
+    desired_y: 9.15
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 1.25
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_08
+  name: PublicCubicle_28
+  type: cubicle
+  pose:
+    x: 12.35
+    y: 9.15
+    z: 0.0
+    yaw: 0.4314
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: 15.5
+    desired_y: 9.15
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 3.15
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_09
+  name: PublicCubicle_29
+  type: cubicle
+  pose:
+    x: 16.85
+    y: 13.6
+    z: 0.0
+    yaw: -1.3895
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: 17.4
+    desired_y: 9.15
+    clearance_m: 1.198
+    connected_component: 4
+    snap_distance_m: 4.484
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_10
+  name: PublicCubicle_30
+  type: cubicle
+  pose:
+    x: 18.75
+    y: 13.6
+    z: 0.0
+    yaw: -1.3895
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: 19.3
+    desired_y: 9.15
+    clearance_m: 1.198
+    connected_component: 4
+    snap_distance_m: 4.484
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_11
+  name: PublicMeetingRoomA
+  type: meeting_room
+  pose:
+    x: 18.0
+    y: 14.15
+    z: 0.0
+    yaw: 1.5708
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: 18.0
+    desired_y: 14.15
+    clearance_m: 1.65
+    connected_component: 4
+    snap_distance_m: 0.0
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_12
+  name: PublicMeetingRoomD
+  type: meeting_room
+  pose:
+    x: 8.9
+    y: 17.15
+    z: 0.0
+    yaw: 1.5708
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: 8.9
+    desired_y: 17.15
+    clearance_m: 1.75
+    connected_component: 4
+    snap_distance_m: 0.0
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_13
+  name: PublicMeetingRoomE
+  type: meeting_room
+  pose:
+    x: 4.3
+    y: 17.95
+    z: 0.0
+    yaw: 1.5708
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: 4.3
+    desired_y: 17.15
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 0.8
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_14
+  name: PublicMeetingRoomC
+  type: meeting_room
+  pose:
+    x: 5.75
+    y: 14.15
+    z: 0.0
+    yaw: -2.7271
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: 1.95
+    desired_y: 13.6
+    clearance_m: 1.198
+    connected_component: 4
+    snap_distance_m: 3.84
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_15
+  name: PublicMeetingRoomB
+  type: meeting_room
+  pose:
+    x: 5.85
+    y: 7.5
+    z: 0.0
+    yaw: 3.1416
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: 1.95
+    desired_y: 7.5
+    clearance_m: 1.2
+    connected_component: 4
+    snap_distance_m: 3.9
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: bridge_public_private_01
+  name: public_private_bridge_01
+  type: transit
+  pose:
+    x: 5.1
+    y: 5.95
+    z: 0.0
+    yaw: -1.6041
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: bridge_public_private_02
+  name: public_private_bridge_02
+  type: transit
+  pose:
+    x: 5.05
+    y: 4.45
+    z: 0.0
+    yaw: -1.5708
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: bridge_public_private_03
+  name: public_private_bridge_03
+  type: transit
+  pose:
+    x: 5.05
+    y: 3.95
+    z: 0.0
+    yaw: 3.1416
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: bridge_public_private_04
+  name: public_private_bridge_04
+  type: transit
+  pose:
+    x: 3.8
+    y: 3.95
+    z: 0.0
+    yaw: 3.1416
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: bridge_public_private_05
+  name: public_private_bridge_05
+  type: transit
+  pose:
+    x: 2.3
+    y: 3.95
+    z: 0.0
+    yaw: 3.1416
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: bridge_public_private_06
+  name: public_private_bridge_06
+  type: transit
+  pose:
+    x: 0.8
+    y: 3.95
+    z: 0.0
+    yaw: 3.1416
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: bridge_public_private_07
+  name: public_private_bridge_07
+  type: transit
+  pose:
+    x: -0.7
+    y: 3.95
+    z: 0.0
+    yaw: 3.1416
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: bridge_public_private_08
+  name: public_private_bridge_08
+  type: transit
+  pose:
+    x: -2.2
+    y: 3.95
+    z: 0.0
+    yaw: 3.1416
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: bridge_public_private_09
+  name: public_private_bridge_09
+  type: transit
+  pose:
+    x: -3.7
+    y: 3.95
+    z: 0.0
+    yaw: 3.1416
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: bridge_public_private_10
+  name: public_private_bridge_10
+  type: transit
+  pose:
+    x: -5.15
+    y: 3.95
+    z: 0.0
+    yaw: 1.5708
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: bridge_public_private_11
+  name: public_private_bridge_11
+  type: transit
+  pose:
+    x: -5.15
+    y: 4.25
+    z: 0.0
+    yaw: 1.5708
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: bridge_public_private_12
+  name: public_private_bridge_12
+  type: transit
+  pose:
+    x: -5.15
+    y: 5.75
+    z: 0.0
+    yaw: 1.5708
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: bridge_public_private_13
+  name: public_private_bridge_13
+  type: transit
+  pose:
+    x: -5.15
+    y: 7.25
+    z: 0.0
+    yaw: 1.5708
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: bridge_public_private_14
+  name: public_private_bridge_14
+  type: transit
+  pose:
+    x: -5.15
+    y: 8.75
+    z: 0.0
+    yaw: 1.5708
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: bridge_public_private_15
+  name: public_private_bridge_15
+  type: transit
+  pose:
+    x: -5.15
+    y: 10.25
+    z: 0.0
+    yaw: 1.5708
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: bridge_public_private_16
+  name: public_private_bridge_16
+  type: transit
+  pose:
+    x: -5.15
+    y: 11.75
+    z: 0.0
+    yaw: 1.8
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: bridge_public_private_17
+  name: public_private_bridge_17
+  type: transit
+  pose:
+    x: -5.5
+    y: 13.25
+    z: 0.0
+    yaw: 1.9513
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: false
+    manual_bridge: public_to_private_lower_corridor
+- id: wp_16
+  name: PrivateMeetingRoomB
+  type: meeting_room
+  pose:
+    x: -5.9
+    y: 14.25
+    z: 0.0
+    yaw: -0.4636
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: -2.05
+    desired_y: 13.6
+    clearance_m: 1.149
+    connected_component: 4
+    snap_distance_m: 3.904
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_17
+  name: PrivateMeetingRoomA
+  type: meeting_room
+  pose:
+    x: -5.65
+    y: 7.5
+    z: 0.0
+    yaw: 0.0
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: -2.05
+    desired_y: 7.5
+    clearance_m: 0.9
+    connected_component: 4
+    snap_distance_m: 3.6
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_18
+  name: PrivateMeetingRoomC
+  type: meeting_room
+  pose:
+    x: -12.9
+    y: 6.85
+    z: 0.0
+    yaw: -1.205
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: -12.0
+    desired_y: 6.85
+    clearance_m: 0.8
+    connected_component: 4
+    snap_distance_m: 0.9
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_19
+  name: PrivateMeetingRoomD
+  type: meeting_room
+  pose:
+    x: -18.1
+    y: 5.45
+    z: 0.0
+    yaw: -1.5708
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: -18.1
+    desired_y: 6.85
+    clearance_m: 0.75
+    connected_component: 4
+    snap_distance_m: 1.4
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_20
+  name: PrivateMeetingRoomE
+  type: meeting_room
+  pose:
+    x: -24.2
+    y: 6.85
+    z: 0.0
+    yaw: -1.5708
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check room entrance and furniture layout from the corridor.
+  navigation:
+    desired_x: -24.2
+    desired_y: 6.85
+    clearance_m: 2.2
+    connected_component: 4
+    snap_distance_m: 0.0
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_21
+  name: PrivateCubicle_31
+  type: cubicle
+  pose:
+    x: -19.5
+    y: 9.75
+    z: 0.0
+    yaw: -2.1588
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: -19.5
+    desired_y: 7.5
+    clearance_m: 0.95
+    connected_component: 4
+    snap_distance_m: 2.25
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_22
+  name: PrivateCubicle_32
+  type: cubicle
+  pose:
+    x: -19.5
+    y: 14.25
+    z: 0.0
+    yaw: -2.1588
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: -19.5
+    desired_y: 12.0
+    clearance_m: 0.95
+    connected_component: 4
+    snap_distance_m: 2.25
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_23
+  name: PrivateCubicle_33
+  type: cubicle
+  pose:
+    x: -19.5
+    y: 14.25
+    z: 0.0
+    yaw: 2.1588
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: -19.5
+    desired_y: 16.5
+    clearance_m: 0.95
+    connected_component: 4
+    snap_distance_m: 2.25
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_24
+  name: PrivateCubicle_34
+  type: cubicle
+  pose:
+    x: -10.5
+    y: 9.75
+    z: 0.0
+    yaw: -2.1588
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: -10.5
+    desired_y: 7.5
+    clearance_m: 0.95
+    connected_component: 4
+    snap_distance_m: 2.25
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_25
+  name: PrivateCubicle_35
+  type: cubicle
+  pose:
+    x: -10.5
+    y: 14.25
+    z: 0.0
+    yaw: -2.1588
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: -10.5
+    desired_y: 12.0
+    clearance_m: 0.95
+    connected_component: 4
+    snap_distance_m: 2.25
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_26
+  name: PrivateCubicle_36
+  type: cubicle
+  pose:
+    x: -10.5
+    y: 14.25
+    z: 0.0
+    yaw: 2.1588
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check cubicle aisle and desk-side obstacle clearance.
+  navigation:
+    desired_x: -10.5
+    desired_y: 16.5
+    clearance_m: 0.95
+    connected_component: 4
+    snap_distance_m: 2.25
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_27
+  name: PrivateCafe
+  type: cafe
+  pose:
+    x: -23.75
+    y: 13.6
+    z: 0.0
+    yaw: 3.1416
+  inspection:
+    dwell_sec: 5.0
+    sensor_mode: rgbd_lidar
+    notes: Check public items, tables, counters, and walkable clearance.
+  navigation:
+    desired_x: -23.75
+    desired_y: 13.6
+    clearance_m: 1.25
+    connected_component: 4
+    snap_distance_m: 0.0
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_28
+  name: PrivateOfficeD
+  type: office
+  pose:
+    x: -22.0
+    y: 16.0
+    z: 0.0
+    yaw: 2.0344
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check private office entrance and obstacle clearance.
+  navigation:
+    desired_x: -23.0
+    desired_y: 16.0
+    clearance_m: 0.85
+    connected_component: 4
+    snap_distance_m: 1.0
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_29
+  name: PrivateOfficeC
+  type: office
+  pose:
+    x: -21.95
+    y: 17.5
+    z: 0.0
+    yaw: 1.3024
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check private office entrance and obstacle clearance.
+  navigation:
+    desired_x: -21.4
+    desired_y: 17.5
+    clearance_m: 0.85
+    connected_component: 4
+    snap_distance_m: 0.55
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_30
+  name: PrivateOfficeB
+  type: office
+  pose:
+    x: -16.8
+    y: 18.55
+    z: 0.0
+    yaw: 1.5708
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check private office entrance and obstacle clearance.
+  navigation:
+    desired_x: -16.8
+    desired_y: 17.5
+    clearance_m: 0.75
+    connected_component: 4
+    snap_distance_m: 1.05
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_31
+  name: PrivateOfficeA
+  type: office
+  pose:
+    x: -12.9
+    y: 17.5
+    z: 0.0
+    yaw: 1.2341
+  inspection:
+    dwell_sec: 4.0
+    sensor_mode: rgbd_lidar
+    notes: Check private office entrance and obstacle clearance.
+  navigation:
+    desired_x: -12.2
+    desired_y: 17.5
+    clearance_m: 0.8
+    connected_component: 4
+    snap_distance_m: 0.7
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_32
+  name: PrivateBathroomB
+  type: bathroom
+  pose:
+    x: -7.6
+    y: 18.55
+    z: 0.0
+    yaw: 1.5708
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check doorway and nearby corridor clearance.
+  navigation:
+    desired_x: -7.6
+    desired_y: 17.9
+    clearance_m: 0.75
+    connected_component: 4
+    snap_distance_m: 0.65
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_33
+  name: PrivateBathroomA
+  type: bathroom
+  pose:
+    x: -4.5
+    y: 17.9
+    z: 0.0
+    yaw: 1.5708
+  inspection:
+    dwell_sec: 3.0
+    sensor_mode: rgbd_lidar
+    notes: Check doorway and nearby corridor clearance.
+  navigation:
+    desired_x: -4.5
+    desired_y: 17.9
+    clearance_m: 1.15
+    connected_component: 4
+    snap_distance_m: 0.0
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+- id: wp_34
+  name: BackEntrance
+  type: entrance
+  pose:
+    x: 0.0
+    y: 20.5
+    z: 0.0
+    yaw: 3.1416
+  inspection:
+    dwell_sec: 5.0
+    sensor_mode: rgbd_lidar
+    notes: Check entrance visibility, static obstacles, and reception area.
+  navigation:
+    desired_x: 0.0
+    desired_y: 20.5
+    clearance_m: 1.95
+    connected_component: 4
+    snap_distance_m: 0.0
+  execution:
+    source_path_index: null
+    mandatory_semantic_goal: true
+metrics:
+  inspection_waypoints: 34
+  path_points: 198
+  path_length_m: 183.558
+  goal_clearance_m: 0.55
+  plan_clearance_m: 0.45
+  max_goal_snap_distance_m: 4.484
+  route_component_label: 4
+  executable_path_points: 51
+  execution_strategy: semantic-bridge
+  max_executable_goal_distance_m: 3.2
+  line_clearance_m: 0.35
